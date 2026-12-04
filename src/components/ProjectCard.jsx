@@ -33,6 +33,18 @@ export function ProjectCard({ project, onOpen }) {
       }`}
     >
       <div>
+        {(project.featured || project.period) && (
+          <div className="mb-2 flex flex-wrap items-center gap-2 text-xs">
+            {project.featured && (
+              <span className="rounded-full bg-brand-50 px-2.5 py-0.5 font-semibold text-brand-700 dark:bg-brand-700/20 dark:text-brand-500">
+                Nổi bật
+              </span>
+            )}
+            {project.period && (
+              <span className="text-slate-500 dark:text-slate-400">{project.period}</span>
+            )}
+          </div>
+        )}
         <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-100">
           {project.title}
         </h3>
