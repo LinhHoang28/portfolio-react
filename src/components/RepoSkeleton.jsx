@@ -1,16 +1,20 @@
+import { useLanguage } from '../hooks/useLanguage.js';
+
 export function RepoSkeleton() {
+  const { t } = useLanguage();
+
   return (
-    <ul
+    <div
       aria-busy="true"
-      aria-label="Đang tải repo"
-      className="mx-auto mt-4 grid max-w-lg gap-2"
+      aria-label={t('a11y.loadingRepos')}
+      className="mx-auto mt-4 grid max-w-3xl gap-3 sm:grid-cols-2"
     >
-      {[1, 2, 3].map((n) => (
-        <li
+      {[1, 2, 3, 4].map((n) => (
+        <div
           key={n}
-          className="h-11 animate-pulse rounded-lg bg-slate-200 dark:bg-slate-800"
+          className="h-24 animate-pulse rounded-xl border border-slate-200 bg-slate-100 p-4 dark:border-slate-700 dark:bg-slate-800/60"
         />
       ))}
-    </ul>
+    </div>
   );
 }

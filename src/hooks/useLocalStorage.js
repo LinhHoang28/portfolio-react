@@ -2,11 +2,12 @@ import { useEffect, useState } from 'react';
 
 export function useLocalStorage(key, initialValue) {
   const [value, setValue] = useState(() => {
+    const fallback = typeof initialValue === 'function' ? initialValue() : initialValue;
     try {
       const saved = localStorage.getItem(key);
-      return saved ? JSON.parse(saved) : initialValue;
+      return saved !== null ? JSON.parse(saved) : fallback;
     } catch {
-      return initialValue;
+      return fallback;
     }
   });
 

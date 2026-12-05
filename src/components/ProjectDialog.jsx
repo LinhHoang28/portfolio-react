@@ -1,8 +1,10 @@
 import { useEffect, useRef } from 'react';
+import { useLanguage } from '../hooks/useLanguage.js';
 
 export function ProjectDialog({ project, onClose }) {
   const ref = useRef(null);
   const previousFocusRef = useRef(null);
+  const { t, pick } = useLanguage();
 
   useEffect(() => {
     const dialog = ref.current;
@@ -42,21 +44,22 @@ export function ProjectDialog({ project, onClose }) {
     >
       {(project?.role || project?.period) && (
         <p className="mb-1 text-xs font-medium text-brand-700 dark:text-brand-500">
-          {[project.role, project.period].filter(Boolean).join(' · ')}
+          {[pick(project.role), project.period].filter(Boolean).join(' · ')}
         </p>
       )}
       <h2 id="dlg-title" className="text-xl font-semibold text-slate-900 dark:text-slate-100">
         {project?.title}
       </h2>
       <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">
-        {project?.description}
+        {pick(project?.description)}
       </p>
 
       {project?.highlights?.length > 0 && (
         <ul className="mt-4 list-disc space-y-1.5 pl-5 text-sm text-slate-600 dark:text-slate-300">
-          {project.highlights.map((item) => (
-            <li key={item}>{item}</li>
-          ))}
+          {project.highlights.map((item, idx) => {
+            const text = pick(item);
+            return <li key={`${idx}-${text}`}>{text}</li>;
+          })}
         </ul>
       )}
 
@@ -82,7 +85,7 @@ export function ProjectDialog({ project, onClose }) {
               rel="noopener noreferrer"
               className="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-medium text-slate-800 no-underline transition hover:border-brand-500 dark:border-slate-600 dark:text-slate-100"
             >
-              Mã nguồn ↗
+              {t('projects.sourceCode')} ↗
             </a>
           )}
           {project?.demoUrl && (
@@ -92,7 +95,7 @@ export function ProjectDialog({ project, onClose }) {
               rel="noopener noreferrer"
               className="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-medium text-slate-800 no-underline transition hover:border-brand-500 dark:border-slate-600 dark:text-slate-100"
             >
-              Xem Demo ↗
+              {t('projects.demo')} ↗
             </a>
           )}
         </div>
@@ -101,7 +104,7 @@ export function ProjectDialog({ project, onClose }) {
             type="submit"
             className="cursor-pointer rounded-lg bg-brand-700 px-4 py-1.5 text-sm font-medium text-white transition hover:bg-brand-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-800"
           >
-            Đóng
+            {t('common.close')}
           </button>
         </form>
       </div>

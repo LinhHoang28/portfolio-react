@@ -1,79 +1,70 @@
-import { Suspense, lazy } from 'react';
+import { Suspense, lazy, useEffect } from 'react';
+import { Route, Routes, useLocation } from 'react-router-dom';
 import { profile } from './data/profile.js';
-import { useActiveSection } from './hooks/useActiveSection.js';
+import { useLanguage } from './hooks/useLanguage.js';
 import { Header } from './components/Header.jsx';
-import { Hero } from './components/Hero.jsx';
-import { AboutSkillsSection } from './components/AboutSkillsSection.jsx';
-import { ProjectsSection } from './components/ProjectsSection.jsx';
-import ContactForm from './components/ContactForm.jsx';
 import { Footer } from './components/Footer.jsx';
+import { HomePage } from './pages/HomePage.jsx';
 
-const MeasurementsSection = lazy(() =>
-  import('./components/MeasurementsSection.jsx').then((m) => ({
-    default: m.MeasurementsSection,
-  })),
+const ProjectDetailPage = lazy(() =>
+  import('./pages/ProjectDetailPage.jsx').then((m) => ({ default: m.ProjectDetailPage })),
 );
 
-const GitHubRepos = lazy(() => import('./components/GitHubRepos.jsx'));
+const NotFoundPage = lazy(() =>
+  import('./pages/NotFoundPage.jsx').then((m) => ({ default: m.NotFoundPage })),
+);
 
 const navItems = [
-  { id: 'about', label: 'Giới thiệu' },
-  { id: 'projects', label: 'Dự án' },
-  { id: 'measurements', label: 'Cảm biến' },
-  { id: 'github', label: 'GitHub' },
-  { id: 'contact', label: 'Liên hệ' },
+  { id: 'about', labelKey: 'nav.about' },
+  { id: 'projects', labelKey: 'nav.projects' },
+  { id: 'measurements', labelKey: 'nav.measurements' },
+  { id: 'github', labelKey: 'nav.github' },
+  { id: 'contact', labelKey: 'nav.contact' },
 ];
 
-const sectionIds = navItems.map((item) => item.id);
+function ScrollManager() {
+  const { pathname, hash } = useLocation();
 
-function SectionFallback({ label }) {
+  useEffect(() => {
+    if (hash) {
+      const targetId = hash.slice(1);
+      const timer = setTimeout(() => {
+        const el = document.getElementById(targetId);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth' });
+        }
+      }, 60);
+      return () => clearTimeout(timer);
+    }
+    window.scrollTo(0, 0);
+  }, [pathname, hash]);
+
+  return null;
+}
+
+function PageFallback() {
+  const { t } = useLanguage();
   return (
-    <div
-      aria-busy="true"
-      className="mx-auto mt-6 h-32 max-w-2xl animate-pulse rounded-xl bg-slate-100 dark:bg-slate-800/60"
-      aria-label={label}
-    />
+    <div className="py-16 text-center text-sm text-slate-500 dark:text-slate-400">
+      {t('common.loading')}
+    </div>
   );
 }
 
 export default function App() {
-  const activeSection = useActiveSection(sectionIds);
-
   return (
     <div className="min-h-screen bg-white text-slate-700 transition-colors dark:bg-slate-950 dark:text-slate-300">
-      <Header
-        brandName={profile.brandName}
-        navItems={navItems}
-        activeSection={activeSection}
-      />
+      <ScrollManager />
+      <Header brandName={profile.brandName} navItems={navItems} />
 
       <main id="main-content" className="mx-auto max-w-5xl px-6 pb-16">
-        <Hero profile={profile} />
-        <AboutSkillsSection
-          education={profile.education}
-          skillGroups={profile.skillGroups}
-        />
-        <ProjectsSection />
-
-        <Suspense fallback={<SectionFallback label="Đang tải biểu đồ cảm biến" />}>
-          <MeasurementsSection />
+        <Suspense fallback={<PageFallback />}>
+          <Routes>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/projects/:slug" element={<ProjectDetailPage />} />
+            <Route path="*" element={<NotFoundPage />} />
+          </Routes>
         </Suspense>
-
-        <section id="github" className="mt-14 text-center">
-          <h2 className="text-2xl font-semibold tracking-tight text-slate-900 dark:text-slate-100">
-            Repo GitHub
-          </h2>
-          <Suspense fallback={<SectionFallback label="Đang tải danh sách repo" />}>
-            <GitHubRepos username={profile.githubUsername} />
-          </Suspense>
-        </section>
-
-        <section id="contact" className="mt-14 text-center">
-          <h2 className="text-2xl font-semibold tracking-tight text-slate-900 dark:text-slate-100">
-            Liên hệ với mình
-          </h2>
-          <ContactForm recipientEmail={profile.contactEmail} />
-        </section>
       </main>
 
       <Footer profile={profile} />

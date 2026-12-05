@@ -8,6 +8,14 @@
       name="description"
       content="Portfolio cá nhân của Đặng Hoàng Linh — hệ thống nhúng, mô phỏng kỹ thuật, xử lý tín hiệu và phát triển web với React."
     />
+    <meta name="theme-color" content="#b8430b" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Đặng Hoàng Linh · Portfolio" />
+    <meta
+      property="og:description"
+      content="Portfolio cá nhân của Đặng Hoàng Linh — hệ thống nhúng, mô phỏng kỹ thuật, xử lý tín hiệu và phát triển web với React."
+    />
+    <meta property="og:image" content="/me.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -17,7 +25,18 @@
     <title>Đặng Hoàng Linh · Portfolio</title>
     <script>
       try {
-        if (JSON.parse(localStorage.getItem('dark')) === true) {
+        var storedTheme = localStorage.getItem('theme');
+        var theme = storedTheme ? JSON.parse(storedTheme) : null;
+        if (theme !== 'dark' && theme !== 'light') {
+          var legacyDark = localStorage.getItem('dark');
+          if (legacyDark !== null) {
+            theme = JSON.parse(legacyDark) === true ? 'dark' : 'light';
+          } else {
+            theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+          }
+        }
+        document.documentElement.setAttribute('data-theme', theme);
+        if (theme === 'dark') {
           document.documentElement.classList.add('dark');
         }
       } catch {}

@@ -1,5 +1,6 @@
 const API = 'https://api.github.com';
-const TTL = 10 * 60 * 1000; // 10 phút
+const TTL = 60 * 60 * 1000; // 1 giờ
+const REQUEST_TIMEOUT_MS = 5000; // 5 giây
 
 /**
  * @typedef {{
@@ -43,8 +44,19 @@ function writeRepoCache(key, data) {
   }
 }
 
+export function getRepoCacheSnapshot(username) {
+  const cleanUser = username?.trim();
+  if (!cleanUser) return { repos: null, fresh: false };
+  const saved = readRepoCache(`repos:${cleanUser}`);
+  if (!saved) return { repos: null, fresh: false };
+  return {
+    repos: saved.data,
+    fresh: Date.now() - saved.time < TTL,
+  };
+}
+
 /**
- * Tải danh sách repo GitHub theo username với cache 10 phút và stale-on-error fallback.
+ * Tải danh sách repo GitHub theo username với cache 1 giờ và stale-on-error fallback.
  *
  * @param {string} username
  * @param {{ signal?: AbortSignal, force?: boolean }} [options]
@@ -63,10 +75,21 @@ export async function getRepos(username, { signal, force = false } = {}) {
     return { repos: saved.data, fromStaleCache: false };
   }
 
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(new Error('Timeout')), REQUEST_TIMEOUT_MS);
+  const onParentAbort = () => controller.abort(signal?.reason);
+  if (signal) {
+    if (signal.aborted) {
+      clearTimeout(timeoutId);
+      throw signal.reason ?? new DOMException('Aborted', 'AbortError');
+    }
+    signal.addEventListener('abort', onParentAbort, { once: true });
+  }
+
   try {
     const res = await fetch(
-      `${API}/users/${encodeURIComponent(cleanUser)}/repos?sort=updated`,
-      { signal },
+      `${API}/users/${encodeURIComponent(cleanUser)}/repos?per_page=100&sort=updated`,
+      { signal: controller.signal },
     );
 
     if (!res.ok) {
@@ -84,12 +107,15 @@ export async function getRepos(username, { signal, force = false } = {}) {
     writeRepoCache(key, repos);
     return { repos, fromStaleCache: false };
   } catch (err) {
-    if (err?.name === 'AbortError') {
+    if (signal?.aborted) {
       throw err;
     }
     if (saved) {
       return { repos: saved.data, fromStaleCache: true };
     }
     throw err;
+  } finally {
+    clearTimeout(timeoutId);
+    signal?.removeEventListener('abort', onParentAbort);
   }
 }
