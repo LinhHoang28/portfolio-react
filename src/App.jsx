@@ -31,7 +31,8 @@ function ScrollManager() {
       const timer = setTimeout(() => {
         const el = document.getElementById(targetId);
         if (el) {
-          el.scrollIntoView({ behavior: 'smooth' });
+          const prefersReduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+          el.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth' });
         }
       }, 60);
       return () => clearTimeout(timer);
@@ -53,7 +54,7 @@ function PageFallback() {
 
 export default function App() {
   return (
-    <div className="min-h-screen bg-white text-slate-700 transition-colors dark:bg-slate-950 dark:text-slate-300">
+    <div className="min-h-screen bg-[var(--color-bg)] text-[var(--color-text)] transition-colors">
       <ScrollManager />
       <Header brandName={profile.brandName} navItems={navItems} />
 

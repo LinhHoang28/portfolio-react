@@ -7,12 +7,12 @@ export function RepoSkeleton() {
     <div
       aria-busy="true"
       aria-label={t('a11y.loadingRepos')}
-      className="mx-auto mt-4 grid max-w-3xl gap-3 sm:grid-cols-2"
+      className="mt-5 grid gap-4 sm:grid-cols-2"
     >
-      {[1, 2, 3, 4].map((n) => (
+      {[1, 2].map((n) => (
         <div
           key={n}
-          className="h-24 animate-pulse rounded-xl border border-slate-200 bg-slate-100 p-4 dark:border-slate-700 dark:bg-slate-800/60"
+          className="h-28 animate-pulse rounded-2xl border border-slate-200/90 bg-slate-100 p-5 dark:border-slate-700/80 dark:bg-slate-800/60"
         />
       ))}
     </div>

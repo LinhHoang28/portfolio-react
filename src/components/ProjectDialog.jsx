@@ -1,5 +1,7 @@
 import { useEffect, useRef } from 'react';
+import { Link } from 'react-router-dom';
 import { useLanguage } from '../hooks/useLanguage.js';
+import { ArrowRightIcon, ArrowUpRightIcon, CloseIcon } from './Icons.jsx';
 
 export function ProjectDialog({ project, onClose }) {
   const ref = useRef(null);
@@ -34,23 +36,37 @@ export function ProjectDialog({ project, onClose }) {
     }
   }
 
+  const title = pick(project?.title);
+
   return (
     <dialog
       ref={ref}
       onClick={handleBackdropClick}
       onClose={handleClose}
       aria-labelledby="dlg-title"
-      className="m-auto w-full max-w-lg rounded-xl border border-slate-200 bg-white p-6 text-left text-slate-700 shadow-lg backdrop:bg-black/50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+      className="m-auto w-full max-w-lg rounded-2xl border border-slate-200/90 bg-white p-6 text-left text-slate-700 shadow-xl backdrop:bg-slate-950/60 backdrop:backdrop-blur-xs dark:border-slate-700/80 dark:bg-slate-800 dark:text-slate-200"
     >
-      {(project?.role || project?.period) && (
-        <p className="mb-1 text-xs font-medium text-brand-700 dark:text-brand-500">
-          {[pick(project.role), project.period].filter(Boolean).join(' · ')}
-        </p>
-      )}
-      <h2 id="dlg-title" className="text-xl font-semibold text-slate-900 dark:text-slate-100">
-        {project?.title}
-      </h2>
-      <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">
+      <div className="flex items-start justify-between gap-4">
+        <div>
+          {(project?.role || project?.year) && (
+            <p className="mb-1 font-mono text-xs font-medium text-brand-700 dark:text-brand-500">
+              {[pick(project.role), project.year].filter(Boolean).join(' · ')}
+            </p>
+          )}
+          <h2 id="dlg-title" className="text-xl font-bold text-slate-900 dark:text-slate-100">
+            {title}
+          </h2>
+        </div>
+        <button
+          type="button"
+          onClick={() => ref.current?.close()}
+          aria-label={t('common.close')}
+          className="inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-slate-200 text-slate-500 transition hover:border-brand-500 hover:text-brand-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 dark:border-slate-700 dark:text-slate-400 dark:hover:text-brand-500"
+        >
+          <CloseIcon className="h-4 w-4" />
+        </button>
+      </div>
+      <p className="mt-2.5 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
         {pick(project?.description)}
       </p>
 
@@ -68,7 +84,7 @@ export function ProjectDialog({ project, onClose }) {
           {project.tags.map((tag) => (
             <li
               key={tag}
-              className="rounded border border-slate-200 px-2 py-0.5 text-xs text-slate-600 dark:border-slate-600 dark:text-slate-300"
+              className="rounded border border-slate-200 px-2 py-0.5 font-mono text-xs text-slate-600 dark:border-slate-600 dark:text-slate-300"
             >
               {tag}
             </li>
@@ -77,15 +93,26 @@ export function ProjectDialog({ project, onClose }) {
       )}
 
       <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          {project?.slug && (
+            <Link
+              to={`/projects/${project.slug}`}
+              onClick={() => onClose?.()}
+              className="inline-flex items-center gap-1 rounded-lg border border-brand-500/50 px-3 py-1.5 text-xs font-medium text-brand-700 no-underline transition hover:bg-brand-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 dark:text-brand-500 dark:hover:bg-slate-700"
+            >
+              <span>{t('projects.viewDetail')}</span>
+              <ArrowRightIcon className="h-3.5 w-3.5" />
+            </Link>
+          )}
           {project?.repoUrl && (
             <a
               href={project.repoUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-medium text-slate-800 no-underline transition hover:border-brand-500 dark:border-slate-600 dark:text-slate-100"
+              className="inline-flex items-center gap-1 rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-medium text-slate-800 no-underline transition hover:border-brand-500 dark:border-slate-600 dark:text-slate-100"
             >
-              {t('projects.sourceCode')} ↗
+              <span>{t('projects.sourceCode')}</span>
+              <ArrowUpRightIcon className="h-3.5 w-3.5" />
             </a>
           )}
           {project?.demoUrl && (
@@ -93,16 +120,17 @@ export function ProjectDialog({ project, onClose }) {
               href={project.demoUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-medium text-slate-800 no-underline transition hover:border-brand-500 dark:border-slate-600 dark:text-slate-100"
+              className="inline-flex items-center gap-1 rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-medium text-slate-800 no-underline transition hover:border-brand-500 dark:border-slate-600 dark:text-slate-100"
             >
-              {t('projects.demo')} ↗
+              <span>{t('projects.demo')}</span>
+              <ArrowUpRightIcon className="h-3.5 w-3.5" />
             </a>
           )}
         </div>
         <form method="dialog" className="ml-auto">
           <button
             type="submit"
-            className="cursor-pointer rounded-lg bg-brand-700 px-4 py-1.5 text-sm font-medium text-white transition hover:bg-brand-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-800"
+            className="cursor-pointer rounded-lg bg-brand-700 px-4 py-1.5 text-sm font-medium text-white transition hover:bg-brand-700/90 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-800"
           >
             {t('common.close')}
           </button>

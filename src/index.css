@@ -4,6 +4,7 @@
 
 @theme {
   --font-sans: "Be Vietnam Pro", system-ui, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   --color-brand-50: var(--color-accent-soft);
   --color-brand-500: var(--color-accent);
   --color-brand-700: var(--color-accent-strong);
@@ -74,6 +75,13 @@
   stroke-width: 1.5;
 }
 
+.chart .crosshair {
+  stroke: var(--color-accent);
+  stroke-width: 1;
+  stroke-dasharray: 4 3;
+  opacity: 0.65;
+}
+
 .chart .line {
   fill: none;
   stroke: var(--color-accent);
@@ -85,7 +93,13 @@
 .chart .label {
   fill: var(--color-text-muted);
   font-size: var(--text-xs);
-  font-family: ui-monospace, Consolas, monospace;
+  font-family: var(--font-mono);
+}
+
+.chart .dot-halo {
+  fill: var(--color-accent);
+  opacity: 0.16;
+  pointer-events: none;
 }
 
 .chart .dot {
@@ -93,7 +107,7 @@
   stroke: var(--color-accent);
   stroke-width: 2;
   cursor: pointer;
-  transition: r var(--transition-fast) ease;
+  transition: r var(--transition-fast) ease, fill var(--transition-fast) ease;
 }
 
 .chart .dot:focus-visible {
@@ -103,4 +117,27 @@
 
 .chart .dot-on {
   fill: var(--color-accent);
+}
+
+@keyframes heroFadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.hero-reveal {
+  animation: heroFadeSlideUp 620ms cubic-bezier(0.22, 1, 0.36, 1) 1 both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-reveal {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
 }

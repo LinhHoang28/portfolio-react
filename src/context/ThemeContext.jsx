@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useCallback, useEffect, useMemo } from 'react';
 import { ThemeContext } from './themeStore';
 import { useLocalStorage } from '../hooks/useLocalStorage';
 
@@ -28,12 +28,17 @@ export function ThemeProvider({ children }) {
     root.classList.toggle('dark', isDark);
   }, [theme, isDark]);
 
-  function toggleTheme() {
+  const toggleTheme = useCallback(() => {
     setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
-  }
+  }, [setTheme]);
+
+  const value = useMemo(
+    () => ({ theme, isDark, setTheme, toggleTheme }),
+    [theme, isDark, setTheme, toggleTheme],
+  );
 
   return (
-    <ThemeContext.Provider value={{ theme, isDark, setTheme, toggleTheme }}>
+    <ThemeContext.Provider value={value}>
       {children}
     </ThemeContext.Provider>
   );

@@ -32,11 +32,14 @@ export function MeasurementsSection() {
 
   if (series.length === 0) {
     return (
-      <section id="measurements" className="mt-14 text-center">
-        <h2 className="mb-4 text-2xl font-semibold tracking-tight text-slate-900 dark:text-slate-100">
+      <section
+        id="measurements"
+        className="mt-12 border-t border-slate-200/80 pt-12 text-left dark:border-slate-800"
+      >
+        <h2 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-[1.75rem] dark:text-slate-100">
           {t('sensor.heading')}
         </h2>
-        <p className="text-sm text-slate-500 dark:text-slate-400">{t('sensor.emptySeries')}</p>
+        <p className="mt-3 text-sm text-slate-500 dark:text-slate-400">{t('sensor.emptySeries')}</p>
       </section>
     );
   }
@@ -51,83 +54,107 @@ export function MeasurementsSection() {
   }
 
   return (
-    <section id="measurements" className="mt-14 text-center">
-      <h2 className="mb-4 text-2xl font-semibold tracking-tight text-slate-900 dark:text-slate-100">
-        {t('sensor.heading')}
-      </h2>
-      <div className="mb-4 flex flex-wrap justify-center gap-2">
-        {series.map((item, idx) => {
-          const isActive = idx === seriesIndex;
-          return (
-            <button
-              key={item.id}
-              type="button"
-              aria-pressed={isActive}
-              onClick={() => handleSeriesChange(idx)}
-              className={
-                isActive
-                  ? 'cursor-pointer rounded-full border border-brand-700 bg-brand-700 px-3.5 py-1.5 text-sm font-medium text-white transition'
-                  : 'cursor-pointer rounded-full border border-slate-300 bg-white px-3.5 py-1.5 text-sm text-slate-700 transition hover:border-brand-500 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200'
-              }
-            >
-              {pick(item.label)}
-            </button>
-          );
-        })}
+    <section
+      id="measurements"
+      className="mt-12 border-t border-slate-200/80 pt-12 text-left dark:border-slate-800"
+    >
+      <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <h2 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-[1.75rem] dark:text-slate-100">
+          {t('sensor.heading')}
+        </h2>
+        {sensorSource && (
+          <p className="font-mono text-xs text-slate-500 dark:text-slate-400">
+            {t('sensor.sourceLabel', { source: pick(sensorSource) })}
+          </p>
+        )}
       </div>
 
-      {totalPoints > 0 && (
-        <label className="mb-2 inline-flex items-center gap-3 text-sm text-slate-600 dark:text-slate-300">
-          <span>{t('sensor.pointsCount', { count: safeCount })}</span>
-          {totalPoints > minPoints && (
-            <input
-              type="range"
-              min={minPoints}
-              max={totalPoints}
-              value={safeCount}
-              onChange={(e) => setCount(Number(e.target.value))}
-              className="accent-brand-700"
-            />
+      <div className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-sm sm:p-6 dark:border-slate-700/80 dark:bg-slate-800/90">
+        <div className="flex flex-col gap-4 border-b border-slate-100 pb-4 sm:flex-row sm:items-center sm:justify-between dark:border-slate-700/60">
+          <div className="inline-flex flex-wrap gap-1.5 rounded-xl border border-slate-200/80 bg-slate-50/90 p-1 dark:border-slate-700 dark:bg-slate-900/70">
+            {series.map((item, idx) => {
+              const isActive = idx === seriesIndex;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  aria-pressed={isActive}
+                  onClick={() => handleSeriesChange(idx)}
+                  className={
+                    isActive
+                      ? 'cursor-pointer rounded-lg bg-brand-700 px-3.5 py-1.5 text-xs font-semibold text-white shadow-xs transition duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 sm:text-sm'
+                      : 'cursor-pointer rounded-lg px-3.5 py-1.5 text-xs font-medium text-slate-600 transition duration-150 hover:text-brand-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 sm:text-sm dark:text-slate-300 dark:hover:text-brand-500'
+                  }
+                >
+                  {pick(item.label)}
+                </button>
+              );
+            })}
+          </div>
+
+          {totalPoints > 0 && (
+            <label className="inline-flex flex-wrap items-center gap-3 text-xs font-medium text-slate-600 sm:text-sm dark:text-slate-300">
+              <span className="font-mono text-xs">{t('sensor.pointsCount', { count: safeCount })}</span>
+              {totalPoints > minPoints && (
+                <input
+                  type="range"
+                  min={minPoints}
+                  max={totalPoints}
+                  value={safeCount}
+                  onChange={(e) => setCount(Number(e.target.value))}
+                  className="w-32 cursor-pointer accent-brand-700 sm:w-36"
+                />
+              )}
+            </label>
           )}
-        </label>
-      )}
-
-      <LineChart
-        points={points}
-        unit={currentSeries.unit}
-        label={pick(currentSeries.label)}
-        selected={activePoint}
-        onSelect={setSelectedPoint}
-      />
-
-      {points.length > 0 && (
-        <div className="mx-auto mt-4 grid max-w-xl grid-cols-3 gap-3">
-          <div className="rounded-lg border border-slate-200 bg-white p-3 dark:border-slate-700 dark:bg-slate-800">
-            <p className="text-xs text-slate-500 dark:text-slate-400">{t('sensor.min')}</p>
-            <p className="mt-0.5 text-sm font-semibold text-slate-900 dark:text-slate-100">
-              {stats.min} {currentSeries.unit}
-            </p>
-          </div>
-          <div className="rounded-lg border border-slate-200 bg-white p-3 dark:border-slate-700 dark:bg-slate-800">
-            <p className="text-xs text-slate-500 dark:text-slate-400">{t('sensor.avg')}</p>
-            <p className="mt-0.5 text-sm font-semibold text-slate-900 dark:text-slate-100">
-              {stats.avg} {currentSeries.unit}
-            </p>
-          </div>
-          <div className="rounded-lg border border-slate-200 bg-white p-3 dark:border-slate-700 dark:bg-slate-800">
-            <p className="text-xs text-slate-500 dark:text-slate-400">{t('sensor.max')}</p>
-            <p className="mt-0.5 text-sm font-semibold text-slate-900 dark:text-slate-100">
-              {stats.max} {currentSeries.unit}
-            </p>
-          </div>
         </div>
-      )}
 
-      {sensorSource && (
-        <p className="mt-3 text-xs text-slate-500 dark:text-slate-400">
-          {t('sensor.sourceLabel', { source: pick(sensorSource) })}
-        </p>
-      )}
+        <LineChart
+          points={points}
+          unit={currentSeries.unit}
+          label={pick(currentSeries.label)}
+          selected={activePoint}
+          onSelect={setSelectedPoint}
+        />
+
+        {points.length > 0 && (
+          <div className="mt-4 grid grid-cols-3 gap-3">
+            <div className="rounded-xl border border-slate-200/80 bg-slate-50/70 p-3.5 dark:border-slate-700/70 dark:bg-slate-900/60">
+              <p className="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                {t('sensor.min')}
+              </p>
+              <p className="mt-1 font-mono text-base font-bold tabular-nums text-slate-900 sm:text-lg dark:text-slate-100">
+                {stats.min}{' '}
+                <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
+                  {currentSeries.unit}
+                </span>
+              </p>
+            </div>
+            <div className="rounded-xl border border-brand-500/25 bg-brand-50/50 p-3.5 dark:border-brand-500/30 dark:bg-brand-500/10">
+              <p className="font-mono text-[11px] uppercase tracking-wider text-brand-700 dark:text-brand-500">
+                {t('sensor.avg')}
+              </p>
+              <p className="mt-1 font-mono text-base font-bold tabular-nums text-slate-900 sm:text-lg dark:text-slate-100">
+                {stats.avg}{' '}
+                <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
+                  {currentSeries.unit}
+                </span>
+              </p>
+            </div>
+            <div className="rounded-xl border border-slate-200/80 bg-slate-50/70 p-3.5 dark:border-slate-700/70 dark:bg-slate-900/60">
+              <p className="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                {t('sensor.max')}
+              </p>
+              <p className="mt-1 font-mono text-base font-bold tabular-nums text-slate-900 sm:text-lg dark:text-slate-100">
+                {stats.max}{' '}
+                <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
+                  {currentSeries.unit}
+                </span>
+              </p>
+            </div>
+          </div>
+        )}
+      </div>
     </section>
   );
 }

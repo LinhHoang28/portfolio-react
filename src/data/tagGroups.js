@@ -43,6 +43,11 @@ export const TAG_TO_GROUP = {
 
   // Web
   React: 'Web',
+  'React 19': 'Web',
+  'Next.js 16': 'Web',
+  JavaScript: 'Web',
+  TypeScript: 'Web',
+  'Tailwind CSS v4': 'Web',
   Web: 'Web',
 };
 

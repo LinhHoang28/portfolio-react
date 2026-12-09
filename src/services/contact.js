@@ -1,6 +1,7 @@
 import { buildMailtoHref } from '../lib/contactForm';
 
 const COOLDOWN_MS = 30 * 1000;
+const REQUEST_TIMEOUT_MS = 10 * 1000;
 const LAST_SENT_KEY = 'contact:lastSentAt';
 
 export class ContactError extends Error {
@@ -31,7 +32,10 @@ function markSentNow() {
   }
 }
 
-export async function sendContactMessage(payload, { fallbackEmail = '', honeypot = '' } = {}) {
+export async function sendContactMessage(
+  payload,
+  { fallbackEmail = '', honeypot = '', signal } = {},
+) {
   if (honeypot.trim()) {
     throw new ContactError('errors.invalidRequest');
   }
@@ -45,19 +49,55 @@ export async function sendContactMessage(payload, { fallbackEmail = '', honeypot
   const targetEmail = import.meta.env.VITE_CONTACT_EMAIL?.trim() || fallbackEmail?.trim();
 
   if (endpoint) {
-    const res = await fetch(endpoint, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Accept: 'application/json',
-      },
-      body: JSON.stringify(payload),
-    });
-    if (!res.ok) {
-      throw new ContactError('errors.httpError', { status: res.status });
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+      throw new ContactError('errors.offline');
     }
-    markSentNow();
-    return { mode: 'endpoint', mailtoHref: '' };
+
+    const controller = new AbortController();
+    let timedOut = false;
+    const timeoutId = setTimeout(() => {
+      timedOut = true;
+      controller.abort();
+    }, REQUEST_TIMEOUT_MS);
+
+    const onParentAbort = () => controller.abort(signal?.reason);
+    if (signal) {
+      if (signal.aborted) {
+        clearTimeout(timeoutId);
+        throw signal.reason ?? new DOMException('Aborted', 'AbortError');
+      }
+      signal.addEventListener('abort', onParentAbort, { once: true });
+    }
+
+    try {
+      const res = await fetch(endpoint, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify(payload),
+        signal: controller.signal,
+      });
+      if (!res.ok) {
+        throw new ContactError('errors.httpError', { status: res.status });
+      }
+      markSentNow();
+      return { mode: 'endpoint', mailtoHref: '' };
+    } catch (err) {
+      if (err instanceof ContactError) throw err;
+      if (signal?.aborted) throw err;
+      if (timedOut) {
+        throw new ContactError('errors.timeout');
+      }
+      if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+        throw new ContactError('errors.offline');
+      }
+      throw err;
+    } finally {
+      clearTimeout(timeoutId);
+      signal?.removeEventListener('abort', onParentAbort);
+    }
   }
 
   if (targetEmail) {

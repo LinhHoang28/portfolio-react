@@ -6,9 +6,9 @@
   --color-text-muted: #64748b;
   --color-border: #e2e8f0;
   --color-axis: #cbd5e1;
-  --color-accent: #e06324;
-  --color-accent-strong: #b8430b;
-  --color-accent-soft: #fff7ed;
+  --color-accent: #2563eb;
+  --color-accent-strong: #1d4ed8;
+  --color-accent-soft: #eff6ff;
   --color-accent-contrast: #ffffff;
 
   /* Thang cỡ chữ */
@@ -44,8 +44,8 @@
   --color-text-muted: #94a3b8;
   --color-border: #334155;
   --color-axis: #475569;
-  --color-accent: #f07638;
-  --color-accent-strong: #b8430b;
-  --color-accent-soft: #291811;
+  --color-accent: #60a5fa;
+  --color-accent-strong: #1d4ed8;
+  --color-accent-soft: #172554;
   --color-accent-contrast: #ffffff;
 }

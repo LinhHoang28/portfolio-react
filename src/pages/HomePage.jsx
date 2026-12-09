@@ -31,6 +31,7 @@ export function HomePage() {
     <>
       <Hero profile={profile} />
       <AboutSkillsSection
+        about={profile.about}
         education={profile.education}
         skillGroups={profile.skillGroups}
       />
@@ -40,8 +41,11 @@ export function HomePage() {
         <MeasurementsSection />
       </Suspense>
 
-      <section id="github" className="mt-14 text-center">
-        <h2 className="text-2xl font-semibold tracking-tight text-slate-900 dark:text-slate-100">
+      <section
+        id="github"
+        className="mt-12 border-t border-slate-200/80 pt-12 text-left dark:border-slate-800"
+      >
+        <h2 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-[1.75rem] dark:text-slate-100">
           {t('github.heading')}
         </h2>
         <Suspense fallback={<SectionFallback label={t('a11y.loadingRepos')} />}>
@@ -49,11 +53,16 @@ export function HomePage() {
         </Suspense>
       </section>
 
-      <section id="contact" className="mt-14 text-center">
-        <h2 className="text-2xl font-semibold tracking-tight text-slate-900 dark:text-slate-100">
-          {t('form.heading')}
-        </h2>
-        <ContactForm recipientEmail={profile.contactEmail} />
+      <section
+        id="contact"
+        className="mt-12 border-t border-slate-200/80 pt-12 dark:border-slate-800"
+      >
+        <div className="mx-auto max-w-xl">
+          <h2 className="text-center text-2xl font-bold tracking-tight text-slate-900 sm:text-[1.75rem] dark:text-slate-100">
+            {t('form.heading')}
+          </h2>
+          <ContactForm recipientEmail={profile.contactEmail} />
+        </div>
       </section>
     </>
   );

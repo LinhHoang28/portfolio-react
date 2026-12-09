@@ -1,4 +1,4 @@
-import { useCallback, useEffect } from 'react';
+import { useCallback, useEffect, useMemo } from 'react';
 import { LanguageContext } from './languageStore';
 import { useLocalStorage } from '../hooks/useLocalStorage';
 import { translations } from '../i18n/translations';
@@ -75,8 +75,13 @@ export function LanguageProvider({ children }) {
     }
   }, [safeLang, t]);
 
+  const contextValue = useMemo(
+    () => ({ lang: safeLang, setLang, t, pick, formatDate }),
+    [safeLang, setLang, t, pick, formatDate],
+  );
+
   return (
-    <LanguageContext.Provider value={{ lang: safeLang, setLang, t, pick, formatDate }}>
+    <LanguageContext.Provider value={contextValue}>
       {children}
     </LanguageContext.Provider>
   );

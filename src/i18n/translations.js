@@ -7,8 +7,8 @@ export const translations = {
       close: 'Đóng',
       backHome: 'Về trang chủ',
       loading: 'Đang tải...',
-      lightMode: '☀️ Chế độ Sáng',
-      darkMode: '🌙 Chế độ Tối',
+      lightMode: 'Sáng',
+      darkMode: 'Tối',
       langSwitch: 'EN',
     },
     nav: {
@@ -19,11 +19,13 @@ export const translations = {
       contact: 'Liên hệ',
     },
     hero: {
-      greeting: 'Xin chào, mình là {name}',
       viewProjects: 'Xem dự án',
       contact: 'Liên hệ',
       downloadCv: 'Tải CV',
-      avatarAlt: 'Ảnh đại diện {name}',
+      avatarAlt: 'Ảnh chân dung của Đặng Hoàng Linh',
+      copyEmail: 'Sao chép email',
+      copiedEmail: 'Đã sao chép email!',
+      socialPending: '{label} (chờ cập nhật liên kết)',
     },
     about: {
       heading: 'Giới thiệu & Kỹ năng',
@@ -31,6 +33,7 @@ export const translations = {
       skillsHeading: 'Kỹ năng & Công cụ',
       gpaLabel: 'GPA: {gpa}',
       coursesLabel: 'Môn liên quan: {courses}',
+      thesisLabel: 'Đồ án tốt nghiệp: {thesis}',
     },
     projects: {
       heading: 'Dự án của mình',
@@ -41,13 +44,24 @@ export const translations = {
       empty: 'Không có dự án phù hợp.',
       resetFilters: 'Xóa bộ lọc',
       featured: 'Nổi bật',
-      viewDetail: 'Xem chi tiết →',
+      statusDone: 'Hoàn thành',
+      statusInProgress: 'Đang phát triển',
+      viewDetail: 'Xem chi tiết',
+      quickView: 'Xem nhanh',
       sourceCode: 'Mã nguồn',
       demo: 'Demo',
-      openDetailAria: 'Xem chi tiết dự án {title}',
+      openDetailAria: 'Xem nhanh dự án {title}',
+      tagGroups: {
+        'Embedded & Hardware': 'Nhúng & Phần cứng',
+        Simulation: 'Mô phỏng',
+        'Machine Learning & Data': 'Học máy & Dữ liệu',
+        'Signal & Image Processing': 'Xử lý tín hiệu & Ảnh',
+        'Software Engineering': 'Kỹ thuật phần mềm',
+        Web: 'Phát triển Web',
+      },
     },
     detail: {
-      backToList: '← Quay lại danh sách dự án',
+      backToList: 'Quay lại danh sách dự án',
       problem: 'Vấn đề',
       approach: 'Cách làm',
       results: 'Kết quả',
@@ -71,6 +85,7 @@ export const translations = {
       sampleLabel: 'Mẫu {index}',
       pointAria: 'Thời điểm Mẫu {index}: {value} {unit}',
       tooltipPrefix: 'Thời điểm: Mẫu #{index}',
+      tooltipHint: 'Chọn hoặc dùng phím ← / → trên biểu đồ để xem từng điểm đo',
     },
     github: {
       heading: 'Repo GitHub',
@@ -86,11 +101,13 @@ export const translations = {
       emailPlaceholder: 'ten@example.com',
       messageLabel: 'Nội dung',
       messagePlaceholder: 'Nhập nội dung bạn muốn trao đổi (tối thiểu 10 ký tự)...',
+      charCount: '{count}/{min} ký tự tối thiểu',
       submit: 'Gửi',
       submitting: 'Đang gửi...',
+      cooldownButton: 'Chờ {seconds}s để gửi lại',
       sentSuccess: 'Đã gửi. Cảm ơn bạn, {name}!',
       mailtoReady: 'Đã chuẩn bị nội dung gửi tới {email}.',
-      openMailApp: 'Mở ứng dụng email để gửi ngay ↗',
+      openMailApp: 'Mở ứng dụng email để gửi ngay',
       unconfigured:
         'Chức năng gửi trực tuyến chưa được cấu hình (chưa có endpoint hoặc email nhận). Dữ liệu bạn nhập vẫn được giữ lại.',
       sendFailed: 'Gửi thất bại. Vui lòng thử lại sau.',
@@ -103,9 +120,11 @@ export const translations = {
       invalidRequest: 'Yêu cầu không hợp lệ.',
       cooldown: 'Vui lòng đợi {seconds} giây trước khi gửi lại.',
       httpError: 'Không thể gửi lúc này (HTTP {status}). Vui lòng thử lại sau.',
+      timeout: 'Kết nối quá thời gian chờ. Vui lòng thử lại sau.',
+      offline: 'Không có kết nối mạng. Dữ liệu bạn nhập vẫn được giữ lại.',
     },
     footer: {
-      backToTop: 'Lên đầu trang ↑',
+      backToTop: 'Lên đầu trang',
     },
     a11y: {
       skipToContent: 'Bỏ qua điều hướng',
@@ -122,122 +141,141 @@ export const translations = {
   },
   en: {
     common: {
-      title: 'Dang Hoang Linh · Portfolio', // CẦN DUYỆT
+      title: 'Hoang Linh Dang · Portfolio',
       metaDescription:
-        'Personal portfolio of Dang Hoang Linh — embedded systems, engineering simulation, signal processing, and React web development.', // CẦN DUYỆT
-      close: 'Close', // CẦN DUYỆT
-      backHome: 'Back to home', // CẦN DUYỆT
-      loading: 'Loading...', // CẦN DUYỆT
-      lightMode: '☀️ Light Mode', // CẦN DUYỆT
-      darkMode: '🌙 Dark Mode', // CẦN DUYỆT
-      langSwitch: 'VI', // CẦN DUYỆT
+        'Personal portfolio of Hoang Linh Dang — embedded systems, engineering simulation, signal processing, and React web development.',
+      close: 'Close',
+      backHome: 'Back to home',
+      loading: 'Loading...',
+      lightMode: 'Light',
+      darkMode: 'Dark',
+      langSwitch: 'VI',
     },
     nav: {
-      about: 'About', // CẦN DUYỆT
-      projects: 'Projects', // CẦN DUYỆT
-      measurements: 'Sensors', // CẦN DUYỆT
-      github: 'GitHub', // CẦN DUYỆT
-      contact: 'Contact', // CẦN DUYỆT
+      about: 'About',
+      projects: 'Projects',
+      measurements: 'Sensors',
+      github: 'GitHub',
+      contact: 'Contact',
     },
     hero: {
-      greeting: "Hi, I'm {name}", // CẦN DUYỆT
-      viewProjects: 'View projects', // CẦN DUYỆT
-      contact: 'Contact', // CẦN DUYỆT
-      downloadCv: 'Download CV', // CẦN DUYỆT
-      avatarAlt: 'Avatar of {name}', // CẦN DUYỆT
+      viewProjects: 'View projects',
+      contact: 'Contact',
+      downloadCv: 'Download CV',
+      avatarAlt: 'Portrait photo of Đặng Hoàng Linh',
+      copyEmail: 'Copy email',
+      copiedEmail: 'Email copied!',
+      socialPending: '{label} (link coming soon)',
     },
     about: {
-      heading: 'About & Skills', // CẦN DUYỆT
-      educationHeading: 'Education', // CẦN DUYỆT
-      skillsHeading: 'Skills & Tools', // CẦN DUYỆT
-      gpaLabel: 'GPA: {gpa}', // CẦN DUYỆT
-      coursesLabel: 'Relevant coursework: {courses}', // CẦN DUYỆT
+      heading: 'About Me & Skills',
+      educationHeading: 'Education',
+      skillsHeading: 'Skills & Tools',
+      gpaLabel: 'GPA: {gpa}',
+      coursesLabel: 'Relevant coursework: {courses}',
+      thesisLabel: 'Graduation thesis: {thesis}',
     },
     projects: {
-      heading: 'My Projects', // CẦN DUYỆT
-      searchPlaceholder: 'Search by title, description, or tech...', // CẦN DUYỆT
-      searchAria: 'Search projects by title, description, or technology', // CẦN DUYỆT
-      countSummary: 'Showing {shown} / {total} projects', // CẦN DUYỆT
-      filterAll: 'All', // CẦN DUYỆT
-      empty: 'No matching projects found.', // CẦN DUYỆT
-      resetFilters: 'Reset filters', // CẦN DUYỆT
-      featured: 'Featured', // CẦN DUYỆT
-      viewDetail: 'View details →', // CẦN DUYỆT
-      sourceCode: 'Source', // CẦN DUYỆT
-      demo: 'Demo', // CẦN DUYỆT
-      openDetailAria: 'View details for project {title}', // CẦN DUYỆT
+      heading: 'My Projects',
+      searchPlaceholder: 'Search by title, description, or tech...',
+      searchAria: 'Search projects by title, description, or technology',
+      countSummary: 'Showing {shown} / {total} projects',
+      filterAll: 'All',
+      empty: 'No matching projects found.',
+      resetFilters: 'Reset filters',
+      featured: 'Featured',
+      statusDone: 'Completed',
+      statusInProgress: 'In progress',
+      viewDetail: 'View details',
+      quickView: 'Quick view',
+      sourceCode: 'Source',
+      demo: 'Demo',
+      openDetailAria: 'Quick view project {title}',
+      tagGroups: {
+        'Embedded & Hardware': 'Embedded & Hardware',
+        Simulation: 'Simulation',
+        'Machine Learning & Data': 'Machine Learning & Data',
+        'Signal & Image Processing': 'Signal & Image Processing',
+        'Software Engineering': 'Software Engineering',
+        Web: 'Web',
+      },
     },
     detail: {
-      backToList: '← Back to projects', // CẦN DUYỆT
-      problem: 'Problem', // CẦN DUYỆT
-      approach: 'Approach', // CẦN DUYỆT
-      results: 'Results', // CẦN DUYỆT
-      images: 'Images', // CẦN DUYỆT
-      navAria: 'Previous and next project navigation', // CẦN DUYỆT
-      notFoundCode: '404', // CẦN DUYỆT
-      notFoundTitle: 'Page not found', // CẦN DUYỆT
-      notFoundDesc: 'The page you visited does not exist or the project has moved.', // CẦN DUYỆT
+      backToList: 'Back to projects',
+      problem: 'Problem',
+      approach: 'Approach',
+      results: 'Results',
+      images: 'Images',
+      navAria: 'Previous and next project navigation',
+      notFoundCode: '404',
+      notFoundTitle: 'Page not found',
+      notFoundDesc: 'The page you visited does not exist or the project has moved.',
     },
     sensor: {
-      heading: 'Sensor Telemetry', // CẦN DUYỆT
-      emptySeries: 'No measurement series available.', // CẦN DUYỆT
-      emptyPoints: 'No data available.', // CẦN DUYỆT
-      pointsCount: 'Visible samples: {count}', // CẦN DUYỆT
-      min: 'Min', // CẦN DUYỆT
-      avg: 'Average', // CẦN DUYỆT
-      max: 'Max', // CẦN DUYỆT
-      sourceLabel: 'Data source: {source}', // CẦN DUYỆT
+      heading: 'Sensor Telemetry',
+      emptySeries: 'No measurement series available.',
+      emptyPoints: 'No data available.',
+      pointsCount: 'Visible samples: {count}',
+      min: 'Min',
+      avg: 'Average',
+      max: 'Max',
+      sourceLabel: 'Data source: {source}',
       chartAria:
-        '{label} chart: {count} samples, min {min} {unit}, average {avg} {unit}, max {max} {unit}', // CẦN DUYỆT
-      sampleLabel: 'Sample {index}', // CẦN DUYỆT
-      pointAria: 'Sample {index}: {value} {unit}', // CẦN DUYỆT
-      tooltipPrefix: 'Time: Sample #{index}', // CẦN DUYỆT
+        '{label} chart: {count} samples, min {min} {unit}, average {avg} {unit}, max {max} {unit}',
+      sampleLabel: 'Sample {index}',
+      pointAria: 'Sample {index}: {value} {unit}',
+      tooltipPrefix: 'Time: Sample #{index}',
+      tooltipHint: 'Select or use ← / → keys on the chart to inspect samples',
     },
     github: {
-      heading: 'GitHub Repositories', // CẦN DUYỆT
-      offlineBadge: 'Offline data', // CẦN DUYỆT
-      refresh: 'Refresh', // CẦN DUYỆT
-      updatedAt: 'Updated {date}', // CẦN DUYỆT
+      heading: 'GitHub Repositories',
+      offlineBadge: 'Offline data',
+      refresh: 'Refresh',
+      updatedAt: 'Updated {date}',
     },
     form: {
-      heading: 'Contact Me', // CẦN DUYỆT
-      nameLabel: 'Full name', // CẦN DUYỆT
-      namePlaceholder: 'e.g. Nguyen Van A', // CẦN DUYỆT
-      emailLabel: 'Email', // CẦN DUYỆT
-      emailPlaceholder: 'name@example.com', // CẦN DUYỆT
-      messageLabel: 'Message', // CẦN DUYỆT
-      messagePlaceholder: 'Enter your message (at least 10 characters)...', // CẦN DUYỆT
-      submit: 'Send', // CẦN DUYỆT
-      submitting: 'Sending...', // CẦN DUYỆT
-      sentSuccess: 'Message sent. Thank you, {name}!', // CẦN DUYỆT
-      mailtoReady: 'Prepared an email draft to {email}.', // CẦN DUYỆT
-      openMailApp: 'Open mail app to send now ↗', // CẦN DUYỆT
+      heading: 'Contact Me',
+      nameLabel: 'Full name',
+      namePlaceholder: 'e.g. Nguyen Van A',
+      emailLabel: 'Email',
+      emailPlaceholder: 'name@example.com',
+      messageLabel: 'Message',
+      messagePlaceholder: 'Enter your message (at least 10 characters)...',
+      charCount: '{count}/{min} min chars',
+      submit: 'Send',
+      submitting: 'Sending...',
+      cooldownButton: 'Wait {seconds}s to resend',
+      sentSuccess: 'Message sent. Thank you, {name}!',
+      mailtoReady: 'Prepared an email draft to {email}.',
+      openMailApp: 'Open mail app to send now',
       unconfigured:
-        'Online submission is not configured yet (missing endpoint or recipient email). Your input has been preserved.', // CẦN DUYỆT
-      sendFailed: 'Failed to send message. Please try again later.', // CẦN DUYỆT
+        'Online submission is not configured yet (missing endpoint or recipient email). Your input has been preserved.',
+      sendFailed: 'Failed to send message. Please try again later.',
     },
     errors: {
-      nameRequired: 'Please enter your name.', // CẦN DUYỆT
-      emailInvalid: 'Please enter a valid email address (e.g. name@example.com).', // CẦN DUYỆT
-      messageTooShort: 'Message must be at least 10 characters.', // CẦN DUYỆT
-      invalidRequest: 'Invalid request.', // CẦN DUYỆT
-      cooldown: 'Please wait {seconds} seconds before sending again.', // CẦN DUYỆT
-      httpError: 'Unable to send right now (HTTP {status}). Please try again later.', // CẦN DUYỆT
+      nameRequired: 'Please enter your name.',
+      emailInvalid: 'Please enter a valid email address (e.g. name@example.com).',
+      messageTooShort: 'Message must be at least 10 characters.',
+      invalidRequest: 'Invalid request.',
+      cooldown: 'Please wait {seconds} seconds before sending again.',
+      httpError: 'Unable to send right now (HTTP {status}). Please try again later.',
+      timeout: 'Request timed out. Please try again later.',
+      offline: 'No internet connection. Your input has been preserved.',
     },
     footer: {
-      backToTop: 'Back to top ↑', // CẦN DUYỆT
+      backToTop: 'Back to top',
     },
     a11y: {
-      skipToContent: 'Skip to content', // CẦN DUYỆT
-      mainNav: 'Primary navigation', // CẦN DUYỆT
-      openMenu: 'Open navigation menu', // CẦN DUYỆT
-      closeMenu: 'Close navigation menu', // CẦN DUYỆT
-      switchToLight: 'Switch to light mode', // CẦN DUYỆT
-      switchToDark: 'Switch to dark mode', // CẦN DUYỆT
-      switchToEn: 'Switch interface language to English', // CẦN DUYỆT
-      switchToVi: 'Switch interface language to Vietnamese', // CẦN DUYỆT
-      loadingChart: 'Loading sensor chart', // CẦN DUYỆT
-      loadingRepos: 'Loading GitHub repositories', // CẦN DUYỆT
+      skipToContent: 'Skip to content',
+      mainNav: 'Primary navigation',
+      openMenu: 'Open navigation menu',
+      closeMenu: 'Close navigation menu',
+      switchToLight: 'Switch to light mode',
+      switchToDark: 'Switch to dark mode',
+      switchToEn: 'Switch interface language to English',
+      switchToVi: 'Switch interface language to Vietnamese',
+      loadingChart: 'Loading sensor chart',
+      loadingRepos: 'Loading GitHub repositories',
     },
   },
 };

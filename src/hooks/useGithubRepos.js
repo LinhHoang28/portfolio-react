@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { getRepoCacheSnapshot, getRepos } from '../lib/github';
 
 /**
@@ -18,13 +18,22 @@ export function useGithubRepos(username, whitelist = []) {
   const [reloadToken, setReloadToken] = useState(0);
   const [remoteState, setRemoteState] = useState(null);
 
+  const initialSnapshot = useMemo(
+    () => (activeUser ? getRepoCacheSnapshot(activeUser) : { repos: null, fresh: false }),
+    [activeUser],
+  );
+  const latestDataRef = useRef(initialSnapshot.repos ?? []);
+
+  useEffect(() => {
+    latestDataRef.current = initialSnapshot.repos ?? [];
+  }, [initialSnapshot.repos]);
+
   const refresh = useCallback(() => {
     setReloadToken((prev) => prev + 1);
   }, []);
 
   const requestKey = `${activeUser}:${reloadToken}`;
-  const snap = getRepoCacheSnapshot(activeUser);
-  const shouldFetch = Boolean(activeUser) && (reloadToken > 0 || !snap.fresh);
+  const shouldFetch = Boolean(activeUser) && (reloadToken > 0 || !initialSnapshot.fresh);
 
   useEffect(() => {
     if (!shouldFetch) return;
@@ -34,10 +43,11 @@ export function useGithubRepos(username, whitelist = []) {
 
     getRepos(activeUser, {
       signal: controller.signal,
-      force: reloadToken > 0 || !snap.fresh,
+      force: reloadToken > 0 || !initialSnapshot.fresh,
     })
       .then(({ repos, fromStaleCache }) => {
         if (ignore) return;
+        latestDataRef.current = repos;
         setRemoteState({
           key: requestKey,
           data: repos,
@@ -49,7 +59,7 @@ export function useGithubRepos(username, whitelist = []) {
         if (ignore || error?.name === 'AbortError') return;
         setRemoteState({
           key: requestKey,
-          data: snap.repos ?? [],
+          data: latestDataRef.current,
           error,
           isStale: true,
         });
@@ -59,12 +69,13 @@ export function useGithubRepos(username, whitelist = []) {
       ignore = true;
       controller.abort();
     };
-  }, [activeUser, reloadToken, requestKey, shouldFetch, snap.fresh, snap.repos]);
+  }, [activeUser, reloadToken, requestKey, shouldFetch, initialSnapshot.fresh]);
 
   if (!activeUser) {
     return {
       data: [],
       loading: false,
+      refreshing: false,
       error: null,
       isStale: false,
       refresh,
@@ -72,10 +83,11 @@ export function useGithubRepos(username, whitelist = []) {
   }
 
   const hasCurrentRemote = remoteState?.key === requestKey;
-  if (!shouldFetch && snap.repos) {
+  if (!shouldFetch && initialSnapshot.repos) {
     return {
-      data: snap.repos,
+      data: initialSnapshot.repos,
       loading: false,
+      refreshing: false,
       error: null,
       isStale: false,
       refresh,
@@ -86,17 +98,22 @@ export function useGithubRepos(username, whitelist = []) {
     return {
       data: remoteState.data,
       loading: false,
+      refreshing: false,
       error: remoteState.error,
       isStale: remoteState.isStale,
       refresh,
     };
   }
 
+  const fallbackRepos = remoteState?.data ?? initialSnapshot.repos;
+  const isInitialLoading = !fallbackRepos && reloadToken === 0;
+
   return {
-    data: snap.repos ?? [],
-    loading: !snap.repos && reloadToken === 0,
+    data: fallbackRepos ?? [],
+    loading: isInitialLoading,
+    refreshing: shouldFetch && !isInitialLoading,
     error: null,
-    isStale: Boolean(snap.repos) && !snap.fresh,
+    isStale: Boolean(fallbackRepos) && !initialSnapshot.fresh,
     refresh,
   };
 }
