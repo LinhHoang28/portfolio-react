@@ -48,7 +48,7 @@ export const projects = [
     id: 2,
     slug: '3d-coordinate-scanning-machine-design-and-prototyping',
     year: 2025,
-    status: 'done',
+    status: 'in-progress',
     title: {
       vi: 'Máy quét tọa độ 3D: Thiết kế & Chế tạo nguyên mẫu',
       en: '3D Coordinate Scanning Machine: Design and Prototyping',

@@ -8,12 +8,31 @@ import { CloseIcon, MenuIcon } from './Icons.jsx';
 
 export function Header({ brandName = 'Portfolio', navItems = [] }) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
   const { pathname } = useLocation();
   const { t } = useLanguage();
   const isHome = pathname === '/';
   const activeSection = useActiveSection(
     isHome ? navItems.map((item) => item.id) : [],
   );
+
+  useEffect(() => {
+    function updateScrollProgress() {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress =
+        docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+      setScrollProgress(progress);
+    }
+
+    updateScrollProgress();
+    window.addEventListener('scroll', updateScrollProgress, { passive: true });
+    window.addEventListener('resize', updateScrollProgress, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', updateScrollProgress);
+      window.removeEventListener('resize', updateScrollProgress);
+    };
+  }, []);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -33,26 +52,26 @@ export function Header({ brandName = 'Portfolio', navItems = [] }) {
   }, [menuOpen]);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-[var(--color-bg)]/90 backdrop-blur-md dark:border-slate-800/80">
+    <header className="sticky top-0 z-40 w-full bg-[var(--color-bg)]/85 backdrop-blur-md transition-colors">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-brand-700 focus:px-3 focus:py-1.5 focus:text-sm focus:font-medium focus:text-white"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-white focus:px-3 focus:py-1.5 focus:text-sm focus:font-medium focus:text-blue-800"
       >
         {t('a11y.skipToContent')}
       </a>
 
-      <div className="mx-auto flex w-full max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
+      <div className="mx-auto flex w-full max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-3.5 sm:px-6">
         <Link
           to="/"
           onClick={() => setMenuOpen(false)}
-          className="inline-flex items-center gap-2 font-mono text-base font-bold tracking-tight text-slate-900 no-underline transition hover:text-brand-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 sm:text-lg dark:text-slate-100 dark:hover:text-brand-500"
+          className="inline-flex items-center gap-2 font-mono text-base font-bold tracking-tight text-slate-900 no-underline transition hover:text-blue-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/80 dark:text-white dark:hover:text-blue-300 sm:text-lg"
         >
           <img
             src="/images/logo.png"
             alt=""
             width={28}
             height={28}
-            className="h-7 w-7 rounded-md object-contain"
+            className="h-7 w-7 rounded-md object-contain ring-1 ring-slate-900/10 dark:ring-white/20"
           />
           <span>{brandName}</span>
         </Link>
@@ -66,7 +85,7 @@ export function Header({ brandName = 'Portfolio', navItems = [] }) {
             aria-controls="mobile-nav"
             aria-label={menuOpen ? t('a11y.closeMenu') : t('a11y.openMenu')}
             onClick={() => setMenuOpen((prev) => !prev)}
-            className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg border border-slate-200 text-slate-700 transition hover:border-brand-500 hover:text-brand-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 md:hidden dark:border-slate-700 dark:text-slate-200"
+            className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg border border-slate-300 bg-slate-100/80 text-slate-700 transition hover:border-slate-400 hover:bg-slate-200/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/80 dark:border-white/20 dark:bg-white/10 dark:text-white dark:hover:border-white/40 dark:hover:bg-white/20 md:hidden"
           >
             {menuOpen ? <CloseIcon className="h-4 w-4" /> : <MenuIcon className="h-4 w-4" />}
           </button>
@@ -75,16 +94,15 @@ export function Header({ brandName = 'Portfolio', navItems = [] }) {
         <nav
           id="mobile-nav"
           aria-label={t('a11y.mainNav')}
-          className={`${
-            menuOpen ? 'flex mobile-menu-panel' : 'hidden'
-          } w-full flex-col gap-1 border-t border-slate-200 pt-3 text-sm font-medium md:order-2 md:flex md:w-auto md:flex-row md:items-center md:gap-1 lg:gap-2 md:border-0 md:pt-0 dark:border-slate-800`}
+          className={`${menuOpen ? 'flex mobile-menu-panel' : 'hidden'
+            } w-full flex-col gap-1 border-t border-slate-200 pt-3 text-sm font-medium dark:border-slate-800 md:order-2 md:flex md:w-auto md:flex-row md:items-center md:gap-1 md:border-0 md:pt-0 lg:gap-2`}
         >
           {navItems.map((item) => {
             const isActive = isHome && item.id === activeSection;
             const label = t(item.labelKey);
             const itemClass = isActive
-              ? 'whitespace-nowrap rounded-lg bg-brand-50 px-3 py-2.5 md:py-1.5 font-semibold text-brand-700 no-underline transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 dark:bg-brand-500/15 dark:text-brand-500'
-              : 'whitespace-nowrap rounded-lg px-3 py-2.5 md:py-1.5 text-slate-600 no-underline transition hover:bg-slate-100/80 hover:text-brand-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 dark:text-slate-300 dark:hover:bg-slate-800/70 dark:hover:text-brand-500';
+              ? 'whitespace-nowrap rounded-lg bg-blue-600/10 px-3 py-2.5 md:py-1.5 font-semibold text-blue-700 no-underline transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/80 dark:bg-white/15 dark:text-white'
+              : 'whitespace-nowrap rounded-lg px-3 py-2.5 md:py-1.5 text-slate-600 no-underline transition hover:bg-slate-900/5 hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/80 dark:text-slate-300 dark:hover:bg-white/10 dark:hover:text-white';
             if (isHome) {
               return (
                 <a
@@ -110,6 +128,15 @@ export function Header({ brandName = 'Portfolio', navItems = [] }) {
             );
           })}
         </nav>
+      </div>
+
+      {/* Đường gạch ngang động tràn toàn chiều rộng + thanh tiến trình cuộn trang */}
+      <div className="relative h-[2px] w-full overflow-hidden bg-slate-200/60 dark:bg-slate-800/70">
+        <div className="divider-flow absolute inset-0 opacity-75" />
+        <div
+          className="absolute inset-y-0 left-0 bg-gradient-to-r from-blue-500 via-cyan-400 to-blue-600 transition-[width] duration-150 ease-out"
+          style={{ width: `${scrollProgress}%` }}
+        />
       </div>
     </header>
   );

@@ -45,7 +45,7 @@ export const translations = {
       resetFilters: 'Xóa bộ lọc',
       featured: 'Nổi bật',
       statusDone: 'Hoàn thành',
-      statusInProgress: 'Đang phát triển',
+      statusInProgress: 'Đang thực hiện',
       viewDetail: 'Xem chi tiết',
       quickView: 'Xem nhanh',
       sourceCode: 'Mã nguồn',

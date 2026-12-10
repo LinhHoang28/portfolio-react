@@ -4,7 +4,7 @@ export const skillGroups = [
       vi: 'Hệ thống nhúng & Phần cứng',
       en: 'Embedded Systems & Hardware',
     },
-    items: ['Proteus', 'Circuit Design', 'Digital Electronics', 'CAD', 'Cảm biến LM35 / LDR'],
+    items: ['Proteus', 'Circuit Design', 'Digital Electronics', 'CAD', 'Sensors & Interfacing', 'PLC'],
   },
   {
     category: {
@@ -18,6 +18,16 @@ export const skillGroups = [
       vi: 'Phần mềm & Phát triển Web',
       en: 'Software & Web Development',
     },
-    items: ['React 19', 'Next.js 16', 'JavaScript', 'TypeScript', 'Tailwind CSS v4', 'C++ (OOP)', 'Git / GitHub'],
+    items: [
+      'React 19',
+      'Next.js 16',
+      'JavaScript',
+      'TypeScript',
+      'Tailwind CSS v4',
+      'C++ (OOP)',
+      'Databases & SQL',
+      'Computer Networks',
+      'Git / GitHub',
+    ],
   },
 ];
