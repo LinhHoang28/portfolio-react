@@ -25,3 +25,8 @@ dist-ssr
 
 # Local AI agent skills
 .agents/
+
+# Environment variables
+.env
+.env.*
+!.env.example
